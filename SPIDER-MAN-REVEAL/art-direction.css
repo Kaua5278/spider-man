@@ -1,0 +1,78 @@
+/* V14 — Editorial cinematic art direction.
+   The image, typography and 3D subject lead; decoration doesn't fight them. */
+:root{--red:#d52d41;--redhot:#e44758;--paper:#f1efed;--muted:#9b969a;--bg:#0b0b0e}
+body{background:#0b0b0e}
+.grain{opacity:.065!important}
+body:before,.hero:before,.portrait-stage:after,.webverse-view:before,.page-scan,#cinemaScan{display:none!important}
+#cinemaFX{opacity:.16!important;mix-blend-mode:normal}
+.cinema-cursor{display:none!important}
+.fx-mode{font-size:10px;letter-spacing:.09em;border-color:#ffffff20;background:#101013e8;box-shadow:none}
+.fx-mode:before{box-shadow:none}
+.hero{background:#09090b}
+.hero-ambient{animation:none!important;background:radial-gradient(ellipse at 66% 50%,#74182623,transparent 57%)}
+.hero-mesh{opacity:.055}
+.giant-number{color:#ffffff03;font-size:min(38vw,500px)}
+.stage-light,.red-ring{opacity:.25!important;animation:none!important}
+.portrait-stage{filter:none!important}
+.hero h1{letter-spacing:-.022em}
+.hero h1 em{color:#dc3447;text-shadow:none!important;animation:none!important}
+.hero-watermark{opacity:.34}
+.hero-copy .section-eyebrow,.hero-copy .over-title{letter-spacing:.14em}
+.hero h1,.webverse-title,.section-display,.silk-title,.sense-title{filter:none!important;text-shadow:none!important}
+.hero-intro-line p,.section-description,.webverse-description,.silk-desc{color:#b8b2b6}
+.action-primary{background:#c52a3e;border-color:#c52a3e;box-shadow:none;border-radius:0}
+.action-primary:hover{background:#de3146;box-shadow:0 12px 34px #ad162d30}
+.action-primary:before{display:none}
+.ticker{background:#a92437;box-shadow:none}
+.ticker>div{font-size:25px;letter-spacing:.11em}
+.story{background:#0d0d10}
+.story:before,.story:after{animation:none!important}
+.chapter-heading{letter-spacing:.12em}
+.senses{background:#111015}
+.senses:after,.sense-bg,.story-frame:before,.outro:before{display:none!important}
+.sense-card{background:#19171c;border:1px solid #ffffff16;min-height:335px;box-shadow:none!important}
+.sense-card:before{background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),#c1283e16,transparent 50%)}
+.sense-card.active{background:#21171d;border-color:#c43b4b7d}
+.sense-card.active:after{background:#b62f44;box-shadow:none}
+.sense-art{opacity:.81}
+.sense-art b{filter:none}
+.sense-terminal{background:#17151a;border-color:#ffffff18}
+.silk-lab{background:#0d0e12}
+.silk-lab:after{display:none}
+.silk-play{background:#0a0d13;box-shadow:none;border-color:#ffffff2b}
+.silk-play:before{opacity:.18}
+.silk-buttons button{background:#17151b;border-color:#ffffff31}
+.silk-buttons button:hover{background:#331b24}
+.webverse{background:#0b0c10}
+.webverse-sticky{background:#0b0c10}
+.webverse-noise,.orbit-text,.webverse-line{display:none}
+.webverse-sticky:before,.webverse-sticky:after{display:none}
+.webverse-view{background:radial-gradient(ellipse at 50% 52%,#30202a 0%,#111116 58%,#0d0e12);box-shadow:none;border-color:#ffffff29}
+.webverse-glow{opacity:.22;animation:none!important}
+.webverse-view:after{background:radial-gradient(ellipse at center,transparent 47%,#0a0b12a8 100%)}
+.webverse-corner{opacity:.35}
+.webverse-title em,.section-display em,.silk-title em,.sense-title em{color:#d3394d;text-shadow:none!important}
+.webverse-title strong,.sense-title span{-webkit-text-stroke:1px #ede5e6ac}
+.webverse-commands button,.webverse-camera-controls button{background:#17151bdc;border:1px solid #ffffff36;box-shadow:none!important}
+.webverse-commands button:hover,.webverse-camera-controls button:hover{background:#2f1c25;border-color:#c2394e}
+.webverse-commands button span,.webverse-camera-controls button span{color:#dd5565}
+.webverse-view-foot,.webverse-view-head{letter-spacing:.12em}
+.webverse-specs{border-color:#ffffff22}
+.lab{background:#111015}
+.lab:after{opacity:.2}
+.settings-panel{background:#18161b;border-color:#ffffff26;box-shadow:none!important}
+.settings-panel:before{background:#bb3249}
+.outro{background:#0d0c10}
+.outro-glow{opacity:.23;animation:none!important}
+.cine-loader{background:#0a090c!important}
+.cine-loader:before{opacity:.14;animation:none!important}
+.cine-emblem{filter:none!important}
+.cine-title em{color:#ce3446}
+.cine-repeat{border-color:#ffffff2a;background:#141216e8;box-shadow:none;font-size:10px}
+.cine-repeat:hover{background:#272025}
+#cinemaFlash{opacity:0!important}
+.scroll-words .scroll-word{filter:none!important;transform:translateY(13px);transition:opacity .5s,transform .55s}
+.scroll-lines .scroll-line{filter:none!important;transform:translateY(18px);transition:opacity .6s,transform .7s}
+.scroll-lines .kinetic-word{filter:none!important}
+[data-animate]{filter:none!important;translate:0 28px;transition:opacity .7s,translate .8s}
+@media(max-width:700px){.webverse-view{min-height:380px}.fx-mode{font-size:9px}}

@@ -1,0 +1,36 @@
+SPIDER-MAN — BEHIND THE MASK / V8
+=================================
+
+SITE LOCAL: http://localhost:5174/?v=8
+DIRETÓRIO: C:\Users\kauak\OneDrive\Desktop\SPIDER-MAN-REVEAL
+
+ALTERAÇÕES DA V8
+1. REVELAÇÃO DO PETER: novo registro geométrico da face (posição, escala e rotação).
+   Após comparar fotografias e referências com linhas horizontais, Peter foi ajustado
+   para os olhos e a mandíbula se aproximarem da pose da máscara.
+   O uniforme permaneceu idêntico, com diferença de 0 pixels abaixo do pescoço.
+2. FUMAÇA PREDEFINIDA:
+   - ÁREA DA FUMAÇA: 220 PX
+   - TEMPO DE DISSIPAÇÃO: 3.0 S
+   - DENSIDADE DA FUMAÇA: 25%
+   Os valores são carregados no início e restaurados em REINICIAR PARÂMETROS.
+3. As seções interativas, scroll cinematográfico, teias físicas e aranha 3D continuam.
+
+COMO ABRIR
+- Execute ABRIR SITE.bat ou abra http://localhost:5174/?v=8.
+- Se estiver vendo o antigo, pressione Ctrl+Shift+R para limpar o cache da página.
+
+FOTOGRAFIAS DE VERIFICAÇÃO
+- Pasta CAPTURAS: imagens feitas automaticamente pelo Edge para comparar
+  Homem-Aranha com máscara, Peter sob fumaça, dissipação, antes/depois e ajustes.
+
+PRINCIPAIS ARQUIVOS
+- assets/spiderman-mask.webp : Homem-Aranha mascarado
+- assets/peter-reveal.webp   : Peter alinhado, corpo idêntico
+- final_alignment.py        : código para regenerar o alinhamento atual
+- app.js                    : fumaça e valores de configuração
+- index.html                : interface
+- three-effects.js          : aranha 3D
+- extra-interactions.js     : teias e comparador de identidades
+
+Este é um projeto de fã não oficial para testes pessoais, não comercial.

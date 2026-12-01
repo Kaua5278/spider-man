@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Uma experiência cinematográfica interativa do Homem-Aranha. A fumaça vermelha revela Peter Parker na mesma pose por alguns instantes.">
+  <title>BEHIND THE MASK — Spider-Man Multiverse Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="spectacle.css?v=5">
+  <link rel="stylesheet" href="extra-interactions.css?v=11">
+  <link rel="stylesheet" href="cinematic.css?v=13">
+  <link rel="stylesheet" href="art-direction.css?v=15">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="identity" href="#inicio">
+      <svg viewBox="0 0 70 70" aria-hidden="true" class="identity-symbol"><path d="M35 7l5 18 11-11-3 18 15-4-15 13 11 8-16-3-8 16-8-16-16 3 11-8-15-13 15 4-3-18 11 11z" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M35 22v34M20 30l15 11 15-11M17 41l18 7 18-7" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+      <span>SPIDER-MAN<small>BEHIND THE MASK</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#inicio" class="active">A EXPERIÊNCIA</a>
+      <a href="#historia">O PERSONAGEM</a>
+      <a href="#sentido">SENTIDO-ARANHA</a>
+      <a href="#teias">TEIAS VIVAS</a>
+      <a href="#multiverso">DIMENSÃO 3D</a>
+      <a href="#laboratorio">LABORATÓRIO</a>
+    </nav>
+    <a href="#laboratorio" class="header-cta"><span>CONTROLE O EFEITO</span><b aria-hidden="true">↗</b></a>
+    <button id="menuButton" class="menu-button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero" aria-label="Revelação interativa de Peter Parker">
+      <div class="hero-ambient"></div>
+      <div class="giant-number" aria-hidden="true">01</div>
+      <div class="hero-mesh" aria-hidden="true"></div>
+
+      <div class="portrait-stage" id="portraitStage">
+        <div class="stage-light stage-light-red"></div>
+        <div class="stage-light stage-light-blue"></div>
+        <div class="red-ring ring-one"></div>
+        <div class="red-ring ring-two"></div>
+        <img class="hero-portrait" id="maskedPortrait" src="assets/spiderman-mask.webp" alt="Homem-Aranha olhando para a frente com seu traje vermelho e máscara">
+        <canvas class="peter-layer" id="peterLayer" aria-hidden="true"></canvas>
+        <canvas class="smoke-layer" id="smokeLayer" aria-hidden="true"></canvas>
+        <div class="stage-vignette"></div>
+        <div class="corner corner-top-left"></div><div class="corner corner-top-right"></div>
+        <div class="corner corner-bottom-left"></div><div class="corner corner-bottom-right"></div>
+        <div class="stage-id">VISUAL ID. <span>616.01</span> <i>•</i> INTERACTIVE</div>
+        <div class="pointer-circle" id="pointerCircle" aria-hidden="true"><span></span></div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="section-eyebrow"><i></i> FAN CONCEPT / INTERACTIVE EXPERIMENT</div>
+        <p class="over-title">TWO SIDES. ONE HERO.</p>
+        <h1>POR TRÁS<br><span>DA</span> <em>MÁSCARA.</em></h1>
+        <div class="hero-intro-line"><i></i><p>Existe uma pessoa por trás do símbolo.<br>Você só precisa encontrá-la.</p></div>
+        <div class="hero-actions">
+          <button class="action-primary" id="revealDemo" type="button"><span>REVELAR PETER</span><b>↗</b></button>
+          <a class="action-secondary" href="#historia">DESCOBRIR MAIS <span>↘</span></a>
+        </div>
+      </div>
+
+      <div class="hero-watermark" aria-hidden="true">PETER PARKER</div>
+      <div class="hero-bottom">
+        <div class="interaction-hint">
+          <span class="crosshair-ico" aria-hidden="true"><i></i><i></i></span>
+          <div><strong>MOVA O MOUSE SOBRE O ROSTO</strong><small>A FUMAÇA REVELA. O TEMPO ESCONDE.</small></div>
+        </div>
+        <a href="#historia" class="scroll-hint"><span>SCROLL TO DISCOVER</span><i></i></a>
+        <span class="coordinates" id="coordinates">EARTH-616 &nbsp;/&nbsp; X: 000 &nbsp; Y: 000</span>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div>EVERY HERO HAS A FACE <span>✳</span> WITH GREAT POWER <span>✳</span> BEHIND THE MASK <span>✳</span> YOUR FRIENDLY NEIGHBORHOOD <span>✳</span> EVERY HERO HAS A FACE <span>✳</span> WITH GREAT POWER <span>✳</span></div></div>
+
+    <section class="story" id="historia">
+      <div class="chapter-heading reveal-in"><span>02 / 06</span><div class="rule"></div><span>THE HUMAN BEHIND THE HERO</span></div>
+      <div class="story-layout">
+        <div class="story-frame reveal-in" id="identityFrame">
+          <div class="story-photo"></div>
+          <div class="story-compare-peter" id="storyPeter" aria-hidden="true"></div>
+          <div class="identity-divider" id="identityDivider" aria-hidden="true"><span>↔</span></div>
+          <div class="identity-tip" aria-hidden="true">ARRASTE PARA TRANSFORMAR</div>
+          <div class="identity-drag">
+            <label for="identitySlider"><span>PETER PARKER</span><strong>↔</strong><span>HOMEM-ARANHA</span></label>
+            <input type="range" id="identitySlider" min="0" max="100" value="50" aria-label="Comparar Homem-Aranha e Peter Parker: arraste para revelar Peter">
+          </div>
+          <span class="frame-tag">FIG. 01 / INTERACTIVE IDENTITY</span>
+          <div class="photo-edge"></div>
+        </div>
+        <div class="story-copy">
+          <p class="mini-label reveal-in">HOMEM. HERÓI. HUMANO.</p>
+          <h2 class="section-display reveal-in">DUAS<br>IDENTIDADES.<br><em>UMA</em><br>HISTÓRIA.</h2>
+          <p class="section-description reveal-in">A máscara protege um segredo. O que existe por trás dela é ainda mais poderoso: Peter Parker, uma pessoa normal fazendo escolhas extraordinárias.</p>
+          <div class="fact-row reveal-in" data-animate><span>01</span><strong>A PESSOA</strong><i></i><span>02</span><strong>O SÍMBOLO</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="senses" id="sentido" aria-labelledby="senseTitle">
+      <div class="sense-bg" aria-hidden="true"><span>SPIDER-SENSE</span><i></i></div>
+      <div class="sense-container">
+        <div class="chapter-heading reveal-in"><span>03 / 06</span><div class="rule"></div><span>THE SENSE YOU CANNOT SEE</span></div>
+        <div class="sense-heading">
+          <div>
+            <div class="mini-label reveal-in">ATENÇÃO. PERCEPÇÃO. INSTINTO.</div>
+            <h2 class="sense-title reveal-in" id="senseTitle">SEU SENTIDO<br><em>ARANHA</em> <span>DESPERTOU.</span></h2>
+          </div>
+          <div class="sense-intro reveal-in">
+            <span class="live-dot"></span> SENSOR DE AMEAÇAS ONLINE
+            <p>Não é só sobre ver o perigo. É sentir o universo se mexer um instante antes de tudo acontecer.</p>
+          </div>
+        </div>
+        <div class="sense-cards">
+          <button class="sense-card active" type="button" data-sense="danger" aria-pressed="true">
+            <span class="sense-ordinal">SIGNAL / 001</span>
+            <span class="sense-art radar-art"><i></i><i></i><i></i><b>!</b></span>
+            <span class="sense-card-footer"><strong>DETECTAR PERIGO</strong><span>↗</span></span>
+            <span class="sense-note">ALERTA 360°</span>
+          </button>
+          <button class="sense-card" type="button" data-sense="web" aria-pressed="false">
+            <span class="sense-ordinal">SIGNAL / 002</span>
+            <span class="sense-art web-art"><i></i><i></i><i></i><b>◈</b></span>
+            <span class="sense-card-footer"><strong>LANÇAR TEIAS</strong><span>↗</span></span>
+            <span class="sense-note">TECNOLOGIA ARACNÍDEA</span>
+          </button>
+          <button class="sense-card" type="button" data-sense="shadow" aria-pressed="false">
+            <span class="sense-ordinal">SIGNAL / 003</span>
+            <span class="sense-art silhouette-art"><i></i><b>✳</b></span>
+            <span class="sense-card-footer"><strong>REVELAR SEGREDOS</strong><span>↗</span></span>
+            <span class="sense-note">IDENTIDADE / PETER</span>
+          </button>
+        </div>
+        <div class="sense-terminal" aria-live="polite">
+          <span class="terminal-light"></span><span class="terminal-label">SPIDER-SENSE DATA:</span>
+          <strong id="senseReadout">ATENÇÃO: movimentos suspeitos detectados ao redor de você.</strong>
+          <span class="terminal-frequency"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="silk-lab" id="teias" aria-label="Experiência interativa de teias de aranha">
+      <div class="silk-kicker reveal-in"><span>04 / 06</span><i></i><span>SPIDER WEB PHYSICS EXPERIMENT</span></div>
+      <div class="silk-heading">
+        <div>
+          <p class="mini-label reveal-in">NENHUMA TEIA É IGUAL À OUTRA</p>
+          <h2 class="silk-title reveal-in">TOQUE.<br><em>PUXE.</em><br>CONTROLE.</h2>
+        </div>
+        <p class="silk-desc reveal-in">Transforme o movimento em teias. Passe o mouse, segure e arraste para deformar os fios. Clique para criar um impacto. Cada traço responde a você.</p>
+      </div>
+      <div class="silk-play" id="silkPlay" aria-label="Rede de teias interativa, arraste o mouse para movimentar os fios">
+        <canvas id="silkCanvas" aria-label="Teias de aranha animadas que respondem ao mouse"></canvas>
+        <div class="silk-overlay-top"><span><i></i> SPIDER-WEB / ACTIVE PHYSICS</span><span>WEB NETWORK // NYC 616</span></div>
+        <div class="silk-target" id="silkTarget" aria-hidden="true"><b>✳</b></div>
+        <div class="silk-overlay-bottom"><span>↗ ARRASTE O MOUSE SOBRE AS TEIAS</span><span id="silkCounter">NÓS ATIVOS: 042</span></div>
+      </div>
+      <div class="silk-controls">
+        <div class="silk-caption">CAMADA 04 // SIMULAÇÃO INTERATIVA DE FIOS E IMPACTOS</div>
+        <div class="silk-buttons">
+          <button id="silkReset" type="button"><span>↺</span> RECONSTRUIR TEIAS</button>
+          <button id="silkEnergy" type="button" aria-pressed="false"><span>ϟ</span> ENERGIA ELÉTRICA</button>
+          <button id="silkShock" type="button"><span>✺</span> PULSO DE TEIA</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="webverse" id="multiverso" aria-label="Laboratório dimensional 3D interativo">
+      <div class="webverse-sticky">
+        <div class="webverse-noise" aria-hidden="true"></div>
+        <div class="webverse-line left-line" aria-hidden="true"></div>
+        <div class="webverse-line right-line" aria-hidden="true"></div>
+        <div class="webverse-top">
+          <span><i></i> 05 / 06 &nbsp; — &nbsp; 3D IMMERSIVE UNIVERSE</span>
+          <span>PROCEDURAL OBJECT / INTERACTIVE MOTION</span>
+        </div>
+        <div class="webverse-grid">
+          <div class="webverse-view" id="webverseView" data-animate>
+            <div class="webverse-glow" aria-hidden="true"></div>
+            <div class="orbit-text orbit-a" aria-hidden="true">◌</div>
+            <div class="orbit-text orbit-b" aria-hidden="true">◌</div>
+            <canvas id="web3d" aria-label="Aranha 3D de anatomia realista, exoesqueleto texturizado, oito pernas e teia orbitante; arraste para girar"></canvas>
+            <div class="webverse-camera-controls" role="group" aria-label="Controles de câmera e iluminação da aranha 3D">
+              <button type="button" id="spiderZoomIn"><span>＋</span> ZOOM +</button>
+              <button type="button" id="spiderZoomOut"><span>−</span> ZOOM −</button>
+              <button type="button" id="spiderFront"><span>◎</span> VISÃO FRONTAL</button>
+              <button type="button" id="spiderNight" aria-pressed="false"><span>◐</span> MODO NOTURNO</button>
+            </div>
+            <div class="webverse-corner tl"></div><div class="webverse-corner tr"></div><div class="webverse-corner bl"></div><div class="webverse-corner br"></div>
+            <div class="webverse-view-head"><b>SPECIMEN 001</b><span>LIVING ARACHNID / REAL-TIME 3D</span></div>
+            <div class="webverse-view-foot"><span>↔ ARRASTE PARA GIRAR</span><span>THREE.JS / WEBGL</span></div>
+            <div class="webverse-fallback">◈ <span>Visualizador 3D indisponível</span></div>
+          </div>
+          <div class="webverse-copy">
+            <div class="webverse-eyebrow" data-animate><i></i> A DIMENSÃO ARACNÍDEA</div>
+            <h2 class="webverse-title" data-animate>ALÉM DA<br><em>REALIDADE.</em><br>DENTRO DO<br><strong>MULTIVERSO.</strong></h2>
+            <p class="webverse-description" data-animate>Uma aranha virtual com oito pernas articuladas, olhos brilhantes, exoesqueleto texturizado e uma teia tridimensional viva. Arraste para mudar a perspectiva.</p>
+            <div class="webverse-commands" data-animate>
+              <button type="button" id="spinWeb"><span>↻</span> ACELERAR MOVIMENTO</button>
+              <button type="button" id="explodeWeb"><span>✳</span> PULSO ARACNÍDEO</button>
+            </div>
+            <div class="webverse-specs" data-animate>
+              <div><b>01</b><span>ANATOMIA 3D<br>PROCEDURAL</span></div>
+              <div><b>08</b><span>PERNAS<br>ARTICULADAS</span></div>
+              <div><b>∞</b><span>GRAUS DE<br>LIBERDADE</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="webverse-edge-progress" aria-hidden="true"><span>DIMENSION SCROLL</span><div class="webverse-progress"><i></i></div><span>01—06</span></div>
+      </div>
+    </section>
+
+    <section class="lab" id="laboratorio">
+      <div class="chapter-heading reveal-in"><span>06 / 06</span><div class="rule"></div><span>YOUR EXPERIENCE, YOUR CONTROL</span></div>
+      <div class="lab-layout">
+        <div class="lab-copy">
+          <p class="mini-label reveal-in">CONTROLE O MOMENTO</p>
+          <h2 class="section-display reveal-in">A FUMAÇA<br><em>REVELA.</em><br>O TEMPO<br>ESCONDE.</h2>
+          <p class="section-description reveal-in">O segredo só aparece dentro da fumaça. Ajuste a intensidade, o tamanho e o tempo de dissipação para experimentar o efeito.</p>
+          <a href="#inicio" class="action-primary lab-action reveal-in" id="replayLink"><span>TESTAR NO ROSTO</span><b>↑</b></a>
+        </div>
+        <div class="settings-panel reveal-in" data-tilt>
+          <div class="panel-top"><div><i></i><strong>SMOKE ENGINE 02.0</strong></div><span>LIVE PREVIEW</span></div>
+          <div class="control-row"><div><label for="smokeSize">ÁREA DA FUMAÇA</label><output id="sizeOutput">220 PX</output></div><input id="smokeSize" type="range" min="70" max="220" step="5" value="220"></div>
+          <div class="control-row"><div><label for="smokeLife">TEMPO DE DISSIPAÇÃO</label><output id="lifeOutput">3.0 S</output></div><input id="smokeLife" type="range" min="0.8" max="5" step="0.2" value="3"></div>
+          <div class="control-row"><div><label for="smokePower">DENSIDADE DA FUMAÇA</label><output id="powerOutput">25%</output></div><input id="smokePower" type="range" min="20" max="100" step="5" value="25"></div>
+          <button class="reset-action" type="button" id="resetSettings">↺ &nbsp; REINICIAR PARÂMETROS</button>
+          <div class="panel-foot"><span>● STATUS: ACTIVE</span><span>CANVAS 2D / PARTICLE FIELDS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="outro" id="final"><div class="outro-glow"></div><p class="mini-label reveal-in">BEHIND THE MASK / EARTH-616</p><h2 class="reveal-in">ANYONE<br>CAN WEAR<br><em>THE MASK.</em></h2><a href="#inicio" class="outro-link reveal-in">VOLTAR AO INÍCIO <span>↗</span></a></section>
+  </main>
+  <footer><span>SPIDER-MAN / UNOFFICIAL FAN EXPERIENCE</span><span>PROJETO PARA TESTES PESSOAIS · NÃO OFICIAL</span><a href="#inicio">BACK TO TOP ↑</a></footer>
+  <script src="app.js?v=9" defer></script>
+  <script src="motion.js?v=4" defer></script>
+  <script src="spectacle.js?v=5" defer></script>
+  <script src="extra-interactions.js?v=10" defer></script>
+  <script src="cinematic.js?v=13" defer></script>
+  <script type="module" src="three-effects.js?v=15"></script>
+</body>
+</html>

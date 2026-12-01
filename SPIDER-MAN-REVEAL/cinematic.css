@@ -1,0 +1,55 @@
+/* V12 • Cinematic intro and scroll typography */
+.cine-loader{position:fixed;inset:0;z-index:9999;background:#07060a;display:grid;place-items:center;overflow:hidden;pointer-events:all;transition:opacity .75s ease,visibility .75s}
+.cine-loader.finished{opacity:0;visibility:hidden;pointer-events:none}
+.cine-loader:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 23deg,#dc26451c 23.3deg 24deg,transparent 24.3deg 45deg);animation:loaderSpin 12s linear infinite}
+.cine-loader:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#9b15311c 0%,#07060a 63%);pointer-events:none}
+.cine-core{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:22px}
+.cine-emblem{width:100px;height:100px;filter:drop-shadow(0 0 26px #fa254d88);animation:emblemPulse 1.4s ease-in-out infinite}
+.cine-emblem svg{width:100%;height:100%;stroke:#f52e51;fill:none;stroke-width:2.3}
+.cine-title{font:900 clamp(48px,9vw,120px)/.8 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#f7f1f3;animation:loaderTitle 1.2s ease both}
+.cine-title em{font-style:normal;color:#f62e4d}
+.cine-sub{font:700 11px "Barlow Condensed",sans-serif;letter-spacing:5px;color:#b4a3ac}
+.cine-track{width:min(320px,65vw);height:2px;background:#522533;overflow:hidden}
+.cine-fill{height:100%;width:0;background:#ff3356;box-shadow:0 0 16px #ff3356;transition:width .25s linear}
+.cine-number{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:3px;color:#e94c65}
+.cine-loader.finished .cine-core{transform:scale(1.12);filter:blur(9px);transition:transform .7s,filter .7s}
+@keyframes loaderSpin{to{transform:rotate(360deg)}}@keyframes emblemPulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 35px #fb2a52)}}@keyframes loaderTitle{from{opacity:0;transform:translateY(25px);letter-spacing:.13em}to{opacity:1;transform:translateY(0);letter-spacing:.04em}}
+body.cine-loading{overflow:hidden}
+body.cine-loading .site-header,body.cine-loading .hero-copy,body.cine-loading .portrait-stage{visibility:hidden}
+body.cine-ready .site-header{animation:cineDrop .8s cubic-bezier(.2,.7,.2,1) both}
+body.cine-ready .portrait-stage{animation:cineStage 1.3s cubic-bezier(.18,.72,.2,1) both}
+body.cine-ready .hero-copy>*{animation:cineUp .85s both}
+body.cine-ready .hero-copy>*:nth-child(1){animation-delay:.15s}body.cine-ready .hero-copy>*:nth-child(2){animation-delay:.25s}body.cine-ready .hero-copy>*:nth-child(3){animation-delay:.36s}body.cine-ready .hero-copy>*:nth-child(4){animation-delay:.5s}body.cine-ready .hero-copy>*:nth-child(5){animation-delay:.64s}
+@keyframes cineDrop{from{opacity:0;transform:translateY(-35px)}to{opacity:1;transform:none}}
+@keyframes cineStage{from{opacity:0;transform:translateY(40px) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes cineUp{from{opacity:0;transform:translateY(35px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+/* Scroll text animation uses transform and opacity only, not layout. */
+.scroll-words .scroll-word{display:inline-block;white-space:pre;opacity:.16;transform:translate3d(0,22px,0);filter:blur(5px);transition:opacity .42s ease,transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease}
+.scroll-words .scroll-word.lit{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+.scroll-words em .scroll-word{color:#f03451}
+.scroll-lines .scroll-line{display:block;opacity:.12;transform:translate3d(0,36px,0);filter:blur(8px);transition:opacity .75s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .75s ease}
+.scroll-lines .scroll-line.lit{opacity:1;transform:translate3d(0,0,0);filter:none}
+.scroll-lines em{font-style:normal;color:#ed3551}
+.scroll-underline{background-image:linear-gradient(#f72d4d,#f72d4d);background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .9s ease}
+.scroll-underline.lit{background-size:100% 2px}
+@media(prefers-reduced-motion:reduce){.cine-loader:before,.cine-emblem,.cine-title{animation:none!important}.cine-loader{transition:none}.scroll-words .scroll-word,.scroll-lines .scroll-line{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}body.cine-ready .site-header,body.cine-ready .portrait-stage,body.cine-ready .hero-copy>*{animation:none!important}}
+/* V13 cinematic upgrade: loud, sequenced and reliably visible */
+.cine-loader{background:#050408!important}
+.cine-loader .cine-emblem{width:132px;height:132px}
+.cine-loader .cine-core{gap:25px}
+.cine-loader .cine-title{font-size:clamp(64px,10.5vw,150px)}
+.cine-loader .cine-track{height:4px;width:min(450px,70vw)}
+.cine-loader .cine-sub{color:#e8516d;letter-spacing:6px}
+body:not(.cine-loading) .site-header,body:not(.cine-loading) .hero-copy,body:not(.cine-loading) .portrait-stage{visibility:visible}
+.scroll-words .scroll-word{opacity:.08;filter:blur(9px);transform:translate3d(0,33px,0) rotateX(-30deg);transition:opacity .32s,filter .45s,transform .5s cubic-bezier(.16,.8,.25,1)}
+.scroll-words .scroll-word.lit{opacity:1;filter:none;transform:none}
+.scroll-lines .scroll-line{opacity:.02;filter:blur(16px);transform:translate3d(-45px,75px,0) skewX(-6deg) scale(.94);transition:opacity .55s,filter .65s,transform .76s cubic-bezier(.13,.85,.25,1)}
+.scroll-lines .scroll-line.lit{opacity:1;filter:none;transform:none}
+.scroll-lines .kinetic-word{opacity:1!important;filter:none!important;transform:none!important}
+.cine-repeat{position:fixed;z-index:76;left:17px;bottom:17px;background:#120911d9;border:1px solid #de31518f;color:#f9e5ec;backdrop-filter:blur(12px);padding:10px 14px;letter-spacing:1.8px;font:700 11px "Barlow Condensed",sans-serif;cursor:pointer;box-shadow:0 0 32px #e42b4a25}
+.cine-repeat:hover{background:#8c1230}
+.cine-repeat:focus-visible{outline:2px solid white;outline-offset:3px}
+.scroll-text-beam{display:block;position:absolute;inset:auto 0 0;pointer-events:none;height:1px;background:linear-gradient(90deg,transparent,#f82d59,transparent);transform:scaleX(0);transition:transform .7s ease}
+.scroll-text-beam.lit{transform:scaleX(1)}
+@media(max-width:600px){.cine-repeat{left:7px;bottom:9px;font-size:9px;padding:8px 10px}.cine-loader .cine-title{font-size:clamp(55px,12vw,90px)}}
+@media(prefers-reduced-motion:reduce){.scroll-words .scroll-word,.scroll-lines .scroll-line{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}}
